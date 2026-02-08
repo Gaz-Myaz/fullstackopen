@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: JS code (event handler) prevents page reload,<br>then, it creates a new note, which then added to notes list,<br>finally, page rerenders and this note is sent to the server
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    activate server
+    server-->>browser: HTTP 201: {"message":"note created"}
+    deactivate server
